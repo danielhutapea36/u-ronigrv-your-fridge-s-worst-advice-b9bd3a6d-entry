@@ -66,6 +66,11 @@ def main():
     if written != LINE:
         print("FAIL: read-back mismatch", file=sys.stderr)
         return 1
+    # Byte check: no newline translation or trailing newline crept in.
+    if os.path.getsize(path) != len(LINE.encode("utf-8")):
+        print("FAIL: entry.txt byte length is not the line's byte length",
+              file=sys.stderr)
+        return 1
 
     print("OK: wrote %d chars to %s" % (len(LINE), path))
     return 0
